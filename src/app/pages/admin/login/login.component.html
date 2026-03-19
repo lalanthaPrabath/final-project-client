@@ -1,0 +1,54 @@
+<div class="login-wrapper">
+  <div class="login-card card glass animate-fade-in">
+    <div class="login-header">
+      <div class="logo-icon">📋</div>
+      <h1>Admin Portal</h1>
+      <p>Enter your credentials to manage notices.</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <div class="input-with-icon">
+          <span class="icon">📧</span>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            [(ngModel)]="email" 
+            required 
+            email 
+            placeholder="admin@lalantha.com"
+          >
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-with-icon">
+          <span class="icon">🔒</span>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            [(ngModel)]="password" 
+            required 
+            placeholder="••••••••"
+          >
+        </div>
+      </div>
+
+      <div class="error-message" *ngIf="error">
+        ⚠️ {{error}}
+      </div>
+
+      <button type="submit" class="btn btn-primary login-btn" [disabled]="loginForm.invalid || submitting">
+        {{submitting ? 'Authenticating...' : 'Login to Dashboard'}}
+      </button>
+    </form>
+    
+    <div class="login-footer">
+      <a routerLink="/" class="back-link">← Back to Public Noticeboard</a>
+    </div>
+  </div>
+</div>

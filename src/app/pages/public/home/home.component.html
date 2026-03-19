@@ -1,0 +1,61 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero glass animate-fade-in">
+    <h1>Welcome to Lalantha Noticeboard</h1>
+    <p>Get the latest updates, academic news, and official announcements.</p>
+
+    <!-- Search & Filters Bar -->
+    <div class="filter-panel card">
+      <div class="search-input">
+        <span class="icon">🔍</span>
+        <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="onFilterChange()" placeholder="Search notices...">
+      </div>
+      
+      <div class="filter-options">
+        <select [(ngModel)]="selectedCategory" (change)="onFilterChange()">
+          <option value="">All Categories</option>
+          <option *ngFor="let cat of categories" [value]="cat._id">{{cat.name}}</option>
+        </select>
+
+        <input type="date" [(ngModel)]="startDate" (change)="onFilterChange()">
+        <input type="date" [(ngModel)]="endDate" (change)="onFilterChange()">
+        
+        <button class="btn btn-secondary" (click)="clearFilters()">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notices Feed -->
+  <div class="content-wrapper">
+    <div class="loading-state" *ngIf="loading; else content">
+      <div class="spinner"></div>
+      <p>Loading notices...</p>
+    </div>
+
+    <ng-template #content>
+      <div class="notice-grid" *ngIf="notices.length > 0; else noNotices">
+        <div class="notice-card card hover-scale animate-fade-in" *ngFor="let notice of notices">
+          <div class="pinned-badge" *ngIf="notice.isPinned">📌 Pinned</div>
+          
+          <div class="card-body">
+            <span class="category-tag">{{notice.category.name}}</span>
+            <h3>{{notice.title}}</h3>
+            <p class="excerpt">{{notice.content.substring(0, 120)}}...</p>
+            
+            <div class="card-footer">
+              <span class="date">{{notice.publishDate | date:'mediumDate'}}</span>
+              <a [routerLink]="['/notice', notice._id]" class="read-more">Read More →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noNotices>
+        <div class="empty-state animate-fade-in">
+          <p>No notices found matching your criteria.</p>
+          <button class="btn btn-primary" (click)="clearFilters()">Show All Notices</button>
+        </div>
+      </ng-template>
+    </ng-template>
+  </div>
+</div>

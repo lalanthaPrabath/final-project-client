@@ -1,0 +1,84 @@
+<div class="dashboard-container">
+  <header class="dashboard-header animate-fade-in">
+    <div>
+      <h1>Admin Dashboard</h1>
+      <p>Manage your notices and view board statistics.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline" (click)="exportCSV()">Export CSV</button>
+      <a routerLink="/admin/new" class="btn btn-primary">+ Create New Notice</a>
+    </div>
+  </header>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid animate-fade-in" *ngIf="stats">
+    <div class="stat-card card">
+      <div class="stat-label">Total Notices</div>
+      <div class="stat-value">{{stats.totalNotices}}</div>
+      <div class="stat-icon">📝</div>
+    </div>
+    <div class="stat-card card">
+      <div class="stat-label">Active (Published)</div>
+      <div class="stat-value active">{{stats.activeNotices}}</div>
+      <div class="stat-icon">✅</div>
+    </div>
+    <div class="stat-card card">
+      <div class="stat-label">Pinned</div>
+      <div class="stat-value pinned">{{stats.pinnedNotices}}</div>
+      <div class="stat-icon">📌</div>
+    </div>
+    <div class="stat-card card">
+      <div class="stat-label">Categories</div>
+      <div class="stat-value">{{stats.totalCategories}}</div>
+      <div class="stat-icon">📁</div>
+    </div>
+  </div>
+
+  <!-- Notices Table -->
+  <div class="notices-table-wrapper card animate-fade-in">
+    <div class="table-header">
+      <h2>Recent Notices</h2>
+      <div class="table-actions">
+        <!-- Re-use search if needed or simple filters -->
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table *ngIf="!loading; else tableLoading">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Pinned</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let notice of notices">
+            <td class="td-title">{{notice.title}}</td>
+            <td><span class="category-pill">{{notice.category.name}}</span></td>
+            <td><span *ngIf="notice.isPinned">📌 Yes</span><span *ngIf="!notice.isPinned" class="text-muted">No</span></td>
+            <td>{{notice.expiryDate | date:'shortDate'}}</td>
+            <td><span class="status-badge" [ngClass]="notice.status">{{notice.status}}</span></td>
+            <td class="actions">
+              <a [routerLink]="['/admin/edit', notice._id]" class="action-btn edit" title="Edit">✎</a>
+              <button (click)="$event.stopPropagation(); deleteNotice(notice._id)" class="action-btn delete" title="Delete">🗑</button>
+            </td>
+          </tr>
+          <tr *ngIf="notices.length === 0">
+            <td colspan="6" class="empty-row">No notices found. Start by creating one!</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <ng-template #tableLoading>
+        <div class="table-spinner">
+          <div class="spinner"></div>
+          <p>Loading dashboard data...</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

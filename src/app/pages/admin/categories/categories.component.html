@@ -1,0 +1,58 @@
+<div class="categories-container">
+  <div class="header">
+    <h1>Manage Categories</h1>
+    <p>Add, edit, or remove categories for notices.</p>
+  </div>
+
+  <div class="add-category card">
+    <h3>Add New Category</h3>
+    <form (submit)="createCategory()" class="inline-form">
+      <input type="text" [(ngModel)]="newCategory.name" name="name" placeholder="Category Name" required>
+      <input type="text" [(ngModel)]="newCategory.description" name="description" placeholder="Short Description (Optional)">
+      <button type="submit" class="btn btn-primary" [disabled]="!newCategory.name.trim()">Add Category</button>
+    </form>
+  </div>
+
+  <div class="list-container card" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>Category Name</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let category of categories">
+          <!-- View Mode -->
+          <ng-container *ngIf="editingId !== category._id">
+            <td><strong>{{category.name}}</strong></td>
+            <td class="text-muted">{{category.description || 'No description'}}</td>
+            <td class="actions">
+              <button class="btn btn-outline small" (click)="startEdit(category)">Edit</button>
+              <button class="btn btn-outline small text-danger" (click)="deleteCategory(category._id)">Delete</button>
+            </td>
+          </ng-container>
+
+          <!-- Edit Mode -->
+          <ng-container *ngIf="editingId === category._id">
+            <td>
+              <input type="text" [(ngModel)]="editCategory.name" class="inline-edit">
+            </td>
+            <td>
+              <input type="text" [(ngModel)]="editCategory.description" class="inline-edit">
+            </td>
+            <td class="actions">
+              <button class="btn btn-primary small" (click)="updateCategory(category._id)" [disabled]="!editCategory.name.trim()">Save</button>
+              <button class="btn btn-outline small" (click)="cancelEdit()">Cancel</button>
+            </td>
+          </ng-container>
+        </tr>
+        
+        <tr *ngIf="categories.length === 0">
+          <td colspan="3" class="empty-state">No categories found. Let's create one.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

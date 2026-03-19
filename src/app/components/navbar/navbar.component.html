@@ -1,0 +1,23 @@
+<nav class="navbar glass">
+  <div class="container">
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">📋</span>
+      <span class="logo-text">Lalantha Noticeboard</span>
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      
+      <!-- Using *ngIf instead of @if -->
+      <ng-container *ngIf="authService.isLoggedIn()">
+        <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+        <a routerLink="/admin/categories" routerLinkActive="active" *ngIf="authService.isAdmin()">Categories</a>
+        <button class="btn btn-outline" (click)="logout()">Logout</button>
+      </ng-container>
+
+      <ng-container *ngIf="!authService.isLoggedIn()">
+        <a routerLink="/login" routerLinkActive="active" class="btn btn-primary login-btn">Admin Login</a>
+      </ng-container>
+    </div>
+  </div>
+</nav>
